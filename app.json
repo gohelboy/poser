@@ -28,7 +28,8 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.RECORD_AUDIO"
       ],
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.poser"
@@ -44,13 +45,6 @@
         {
           "cameraPermission": "Allow POSER to access your camera to capture photos with pose guides.",
           "recordAudioAndroid": false
-        }
-      ],
-      [
-        "react-native-vision-camera",
-        {
-          "cameraPermissionText": "POSER uses the camera to preview and capture photos with pose overlays.",
-          "enableMicrophonePermission": false
         }
       ],
       [
@@ -84,6 +78,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f912df79-84af-4f28-8cff-21c93a27c43e"
+      }
+    },
+    "owner": "gohelboy"
   }
 }
