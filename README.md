@@ -41,6 +41,10 @@ This is a **release-style** build (not Expo Go). Camera focus/exposure works in 
 
 Do **not** use the `development` profile for sharing — that build expects a dev client.
 
+### Codemagic (alternative CI)
+
+Push triggers `codemagic.yaml` → **POSER Android APK (test)** on [Codemagic](https://codemagic.io). Download the `.apk` from build **Artifacts** (debug APK, fine for sideload testing). For signed release APK, add an Android keystore in Codemagic team settings and switch Gradle to `assembleRelease`.
+
 ## Project layout
 
 - `src/app/` — screens (home, category library, camera, preview)
