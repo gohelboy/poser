@@ -1,23 +1,37 @@
 {
   "expo": {
-    "name": "poseguide-app",
-    "slug": "poseguide-app",
+    "name": "POSER",
+    "slug": "poser",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "poseguideapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "poser",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png",
+      "infoPlist": {
+        "NSCameraUsageDescription": "POSER uses the camera to preview and capture photos with pose overlays.",
+        "NSPhotoLibraryAddUsageDescription": "POSER saves your captured photos to your gallery.",
+        "NSPhotoLibraryUsageDescription": "POSER saves your captured photos to your gallery."
+      }
     },
     "android": {
+      "navigationBarColor": "#050506",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#050506",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.poser"
     },
     "web": {
       "output": "static",
@@ -26,13 +40,46 @@
     "plugins": [
       "expo-router",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow POSER to access your camera to capture photos with pose guides.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "POSER uses the camera to preview and capture photos with pose overlays.",
+          "enableMicrophonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow POSER to save photos to your gallery.",
+          "savePhotosPermission": "Allow POSER to save photos to your gallery.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "POSER uses a photo you choose as a local pose overlay. Photos are not uploaded."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#050506",
+          "image": "./assets/images/icon.png",
+          "imageWidth": 92
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

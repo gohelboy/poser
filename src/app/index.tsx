@@ -1,98 +1,159 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { AppBrandMark } from '@/components/AppBrandMark';
+import { AppText } from '@/components/ui/AppText';
+import { PressableScale } from '@/components/ui/PressableScale';
+import { ScreenEnter } from '@/components/ui/ScreenEnter';
+import { ScreenLayout } from '@/components/ui/ScreenLayout';
+import { Layout } from '@/constants/layout';
+import { Palette, Radii, Space } from '@/constants/poseguide-theme';
+import { useAppRouter } from '@/hooks/use-app-router';
+import { setCustomPoseReferenceUri } from '@/utils/custom-pose-reference';
+import { pickPoseFromGallery } from '@/utils/pick-pose-from-gallery';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function ChoosePoseScreen() {
+  const router = useAppRouter();
+  const [picking, setPicking] = useState(false);
+
+  const onFromPhotos = async () => {
+    if (picking) {
+      return;
+    }
+    setPicking(true);
+    try {
+      const result = await pickPoseFromGallery();
+      if (result.ok) {
+        setCustomPoseReferenceUri(result.uri);
+        router.push('/custom-pose-preview');
+        return;
+      }
+      if (result.reason === 'permission_denied') {
+        Alert.alert(
+          'Photo access',
+          'Allow photo library access in Settings to use a picture as your pose reference.',
+        );
+      }
+    } finally {
+      setPicking(false);
+    }
+  };
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScreenLayout>
+      <ScreenEnter>
+        <View style={styles.body}>
+          <View style={styles.hero}>
+            <AppBrandMark showName={false} />
+            <AppText variant="display" style={styles.title}>
+              Choose pose
+            </AppText>
+            <AppText variant="subtitle" style={styles.sub}>
+              Pick a reference for the camera overlay. Everything stays on your phone.
+            </AppText>
+          </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+          <View style={styles.options}>
+            <PressableScale
+              onPress={() => router.push('/library')}
+              style={styles.option}
+              disabled={picking}>
+              <View style={styles.optionIcon}>
+                <Ionicons name="grid-outline" size={22} color={Palette.text} />
+              </View>
+              <View style={styles.optionText}>
+                <AppText variant="body" style={styles.optionTitle}>
+                  Built-in poses
+                </AppText>
+                <AppText variant="caption" muted>
+                  Pick a reference photo
+                </AppText>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={Palette.textTertiary} />
+            </PressableScale>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+            <PressableScale
+              onPress={() => void onFromPhotos()}
+              disabled={picking}
+              style={[styles.option, picking && styles.optionDisabled]}>
+              <View style={styles.optionIcon}>
+                {picking ? (
+                  <ActivityIndicator color={Palette.text} />
+                ) : (
+                  <Ionicons name="images-outline" size={22} color={Palette.text} />
+                )}
+              </View>
+              <View style={styles.optionText}>
+                <AppText variant="body" style={styles.optionTitle}>
+                  From photos
+                </AppText>
+                <AppText variant="caption" muted>
+                  Use any picture from your library
+                </AppText>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={Palette.textTertiary} />
+            </PressableScale>
+          </View>
+        </View>
+      </ScreenEnter>
+    </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  body: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    paddingHorizontal: Layout.screenPaddingX,
+    paddingTop: Layout.browseContentTop,
+    paddingBottom: Layout.screenPaddingBottom,
+    justifyContent: 'space-between',
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+  hero: {
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    gap: Space.md,
+    paddingTop: Space.lg,
   },
   title: {
+    fontSize: 34,
+    lineHeight: 40,
+    letterSpacing: -0.5,
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+  sub: {
+    maxWidth: 320,
+    textAlign: 'center',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  options: {
+    gap: Space.md,
+    paddingBottom: Space.lg,
+  },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.md,
+    padding: Space.md,
+    borderRadius: Radii.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Layout.iconButtonBorder,
+    backgroundColor: Palette.surface,
+  },
+  optionDisabled: {
+    opacity: 0.7,
+  },
+  optionIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: Radii.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  optionText: {
+    flex: 1,
+    gap: Space.xs,
+  },
+  optionTitle: {
+    fontWeight: '600',
   },
 });

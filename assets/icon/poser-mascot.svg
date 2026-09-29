@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- POSER cartoon mascot “Po” — layered for animation / brand use -->
+  <rect id="poser-mascot-bg" width="1024" height="1024" fill="#050506"/>
+
+  <g id="poser-mascot-viewfinder" stroke="#FAFAFA" stroke-opacity="0.36" stroke-width="26" stroke-linecap="round">
+    <path d="M240 280h112M240 280v112"/>
+    <path d="M784 280h-112M784 280v112"/>
+    <path d="M240 744h112M240 744v-112"/>
+    <path d="M784 744h-112M784 744v-112"/>
+  </g>
+
+  <g id="poser-mascot-ghost" transform="translate(44 60)" opacity="0.3">
+    <path fill="#E8C4A8" d="M452 636c-8 0-14 6-14 14l-12 98c-2 18 22 28 38 18l18-116c-2-8-10-14-30-14z"/>
+    <path fill="#E8C4A8" d="M572 636c8 0 14 6 14 14l12 98c2 18-22 28-38 18l-18-116c2-8 10-14 30-14z"/>
+    <path fill="#E8C4A8" d="M428 476c0-14 168-14 168 0l-14 158c-6 28-142 28-148 0L428 476z"/>
+    <circle cx="512" cy="348" r="118" fill="#E8C4A8"/>
+    <path fill="none" stroke="#E8C4A8" stroke-width="20" stroke-linecap="round" d="M430 512c-42 18-58 52-58 88"/>
+    <circle cx="378" cy="598" r="22" fill="#E8C4A8"/>
+    <path fill="none" stroke="#E8C4A8" stroke-width="20" stroke-linecap="round" d="M594 508c52-12 88-62 108-108"/>
+    <circle cx="676" cy="408" r="24" fill="#E8C4A8"/>
+  </g>
+
+  <g id="poser-mascot-body">
+    <path fill="#F4F0E8" stroke="#1F1B18" stroke-width="16" stroke-linejoin="round" d="M452 636c-8 0-14 6-14 14l-12 98c-2 18 22 28 38 18l18-116c-2-8-10-14-30-14z"/>
+    <path fill="#F4F0E8" stroke="#1F1B18" stroke-width="16" stroke-linejoin="round" d="M572 636c8 0 14 6 14 14l12 98c2 18-22 28-38 18l-18-116c2-8 10-14 30-14z"/>
+    <path fill="#F4F0E8" stroke="#1F1B18" stroke-width="16" stroke-linejoin="round" d="M428 476c0-14 168-14 168 0l-14 158c-6 28-142 28-148 0L428 476z"/>
+    <path fill="none" stroke="#1F1B18" stroke-width="20" stroke-linecap="round" d="M430 512c-42 18-58 52-58 88"/>
+    <circle cx="378" cy="598" r="22" fill="#F4F0E8" stroke="#1F1B18" stroke-width="14"/>
+    <path fill="none" stroke="#1F1B18" stroke-width="20" stroke-linecap="round" d="M594 508c52-12 88-62 108-108"/>
+    <circle cx="676" cy="408" r="24" fill="#F4F0E8" stroke="#1F1B18" stroke-width="14"/>
+    <circle cx="512" cy="348" r="118" fill="#F4F0E8" stroke="#1F1B18" stroke-width="16"/>
+  </g>
+
+  <g id="poser-mascot-face">
+    <circle cx="438" cy="378" r="16" fill="#FFB4A8" opacity="0.45"/>
+    <circle cx="586" cy="378" r="16" fill="#FFB4A8" opacity="0.45"/>
+    <ellipse cx="468" cy="342" rx="26" ry="32" fill="#FFFFFF" stroke="#1F1B18" stroke-width="8"/>
+    <ellipse cx="556" cy="342" rx="26" ry="32" fill="#FFFFFF" stroke="#1F1B18" stroke-width="8"/>
+    <circle cx="476" cy="350" r="14" fill="#1A1A18"/>
+    <circle cx="564" cy="350" r="14" fill="#1A1A18"/>
+    <circle cx="484" cy="336" r="7" fill="#FFFFFF"/>
+    <circle cx="572" cy="336" r="7" fill="#FFFFFF"/>
+    <path d="M478 398c34 36 34 36 68 0" stroke="#1F1B18" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

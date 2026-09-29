@@ -1,0 +1,24 @@
+---
+description: POSER MVP — iOS-native photography UI and feature scope
+alwaysApply: true
+---
+
+# POSER MVP
+
+## Product scope (build this)
+- Choose pose: built-in library OR from phone gallery (local URI only, no upload)
+- All sources normalize to `PoseReference` (`imageUri`, `source`, `metadata`) before camera
+- Built-in: choose → library (2-column pose grid + search, no category UI) → tap → camera
+- From photos: picker → `custom-pose-preview` → Use this pose → `camera/custom`
+- Built-in camera route: `camera/[poseId]`; gallery camera route: `camera/custom`
+- Camera: ghost overlay, opacity, scale/position, flip, grid, timer (3/5/10s), flash, front/back, capture
+- Result: retake, save, share
+
+## Do NOT build yet
+AI pose detection, AI poses, social, profiles, followers, comments, beauty filters, cloud accounts, payments, video, AR body tracking.
+
+## UI direction
+Modern premium **iPhone** app — dark immersive camera, SF Pro on iOS, SF Symbol–style icons, safe areas, translucent/blur controls, large photography, minimal text, no Material/dashboard look.
+
+## Camera screen
+Full-bleed preview; controls float over preview; large center shutter; bottom bar: poses, overlay, capture, camera settings, flip.

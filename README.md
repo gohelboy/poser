@@ -1,56 +1,31 @@
-# Welcome to your Expo app 👋
+# POSER (MVP)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile app: pick a pose reference, open the camera with a transparent overlay, match your body, capture, save, and share — fully offline with bundled pose data.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- Expo SDK 57, React Native, TypeScript, Expo Router
+- `expo-camera`, `expo-media-library`, `expo-sharing`
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run on device
 
 ```bash
-npm run reset-project
+cd poseguide-app
+npm install
+npm run fetch:poses  # download Unsplash/Pexels references into assets/poses/
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Scan the QR code with **Expo Go** on a physical phone. Camera capture works best on a real device (not web).
 
-### Other setup steps
+## Project layout
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- `src/app/` — screens (home, category library, camera, preview)
+- `src/data/poses.ts` — local pose catalog (add entries + images without code changes elsewhere)
+- `assets/poses/` — pose reference images by category
+- `scripts/seed-pose-assets.mjs` — copies a placeholder into each pose file for development
 
-## Learn more
+## Replacing placeholders
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Drop licensed photos into `assets/poses/<category>/` using the same filenames as in `poses.ts`, or add new files and new objects in `poses.ts`.
+2. No backend or network required at runtime.
